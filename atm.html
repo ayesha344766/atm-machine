@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ATM Machine</title>
+  <style>
+    body {
+      font-family: Arial;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+    
+      background-image: url(img/atm.png);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .atm {
+      background: rgb(204, 200, 200);
+      padding: 40px;
+      width: 500px;
+      border-radius: 8px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="atm">
+  <h3>ATM Machine</h3>
+
+  <p><strong>Current Balance:</strong> Rs <span id="balanceDisplay"></span></p>
+
+  <input type="number" id="withdraw" placeholder="Withdraw Amount">
+
+  <input type="password" id="pin" placeholder="Enter PIN">
+
+  <button onclick="atmMachine()">Withdraw</button>
+
+  <p id="result"></p>
+</div>
+
+<script>
+  let balance = 50000; 
+  const correctPin = "1234";
+
+  // Page load par balance show
+  document.getElementById("balanceDisplay").innerText = balance;
+
+  function atmMachine() {
+    let withdraw = Number(document.getElementById("withdraw").value);
+    let pin = document.getElementById("pin").value;
+    let result = document.getElementById("result");
+
+    if (pin !== correctPin) {
+      result.innerText = "Invalid PIN";
+      return;
+    }
+
+    if (withdraw <= 0) {
+      result.innerText = "Invalid amount";
+      return;
+    }
+
+    if (withdraw > balance) {
+      result.innerText = "Insufficient balance";
+      return;
+    }
+
+    if (withdraw % 1000 !== 0) {
+      result.innerText = "Enter amount in multiples of 1000";
+      return;
+    }
+
+    balance -= withdraw;
+
+    // Update balance on screen
+    document.getElementById("balanceDisplay").innerText = balance;
+
+    result.innerText =
+      "Withdrawal successful! Please collect your cash.";
+  }
+</script>
+
+
+
+</body>
+</html>
+
